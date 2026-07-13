@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Healify Hospital - Medical Records</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header/Nav -->
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-activity"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                <span>Healify HMS</span>
+            </a>
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="patients.html">Patients</a>
+                <a href="doctors.html">Doctors</a>
+                <a href="appointments.html">Appointments</a>
+                <a href="records.html" class="active">Records</a>
+                <a href="billing.html">Billing</a>
+                <a href="dashboard.html">Dashboard</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; align-items: start;">
+            
+            <!-- Add Medical Record Form -->
+            <section class="glass-card" id="record-form-card">
+                <h2 class="glass-title" id="record-form-title">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                    Add Medical Record
+                </h2>
+                <form id="record-form">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="record_id">Record ID (Optional)</label>
+                            <input type="number" id="record_id" name="record_id" placeholder="e.g. 401">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group mb-4">
+                        <label for="patient_name">Select Patient *</label>
+                        <select id="patient_name" name="patient_name" required>
+                            <option value="">-- Loading Patients --</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group mb-4">
+                        <label for="doctor_name">Attending Doctor *</label>
+                        <select id="doctor_name" name="doctor_name" required>
+                            <option value="">-- Loading Doctors --</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group mb-4">
+                        <label for="diagnosis">Diagnosis / Findings *</label>
+                        <input type="text" id="diagnosis" name="diagnosis" required placeholder="High Blood Pressure">
+                    </div>
+
+                    <div class="form-group mb-4">
+                        <label for="prescription">Prescription Details</label>
+                        <textarea id="prescription" name="prescription" placeholder="Tablet A - Once Daily (10 Days)"></textarea>
+                    </div>
+
+                    <div class="form-group mb-4">
+                        <label for="treatment">Recommended Treatment</label>
+                        <textarea id="treatment" name="treatment" placeholder="Regular Monitoring, Reduced Salt Intake"></textarea>
+                    </div>
+
+                    <div class="form-group mb-4">
+                        <label for="visit_date">Visit Date *</label>
+                        <input type="date" id="visit_date" name="visit_date" required>
+                    </div>
+
+                    <div class="btn-group">
+                        <button type="submit" class="btn btn-primary" id="record-submit-btn">Save Record</button>
+                        <button type="button" class="btn btn-secondary" id="record-cancel-btn" style="display: none;">Cancel</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Medical Records Directory -->
+            <section class="glass-card" style="grid-column: span 2;">
+                <div class="flex-between mb-4">
+                    <h2 style="font-size: 1.5rem; font-weight:600;">Diagnosis History</h2>
+                    
+                    <div class="search-wrapper" style="margin-bottom:0; width: 300px;">
+                        <div class="search-input-wrapper">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                            <input type="text" id="record-search" placeholder="Search by patient, doctor, diagnosis...">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Rec ID</th>
+                                <th>Patient Name</th>
+                                <th>Doctor Name</th>
+                                <th>Diagnosis</th>
+                                <th>Prescription</th>
+                                <th>Treatment Details</th>
+                                <th>Visit Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="records-table-body">
+                            <!-- Populated dynamically by script.js -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+            
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Healify Hospital Management System. All Rights Reserved. Built with Django REST APIs & SQLite.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Healify Hospital - Doctors</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header/Nav -->
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-activity"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                <span>Healify HMS</span>
+            </a>
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="patients.html">Patients</a>
+                <a href="doctors.html" class="active">Doctors</a>
+                <a href="appointments.html">Appointments</a>
+                <a href="records.html">Records</a>
+                <a href="billing.html">Billing</a>
+                <a href="dashboard.html">Dashboard</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; align-items: start;">
+            
+            <!-- Add Doctor Form -->
+            <section class="glass-card" id="doctor-form-card">
+                <h2 class="glass-title" id="doctor-form-title">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/><line x1="12" x2="12" y1="11" y2="13"/><line x1="12" x2="12" y1="17" y2="19"/></svg>
+                    Add New Doctor Profile
+                </h2>
+                <form id="doctor-form">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="doctor_id">Doctor ID (Optional)</label>
+                            <input type="number" id="doctor_id" name="doctor_id" placeholder="e.g. 201">
+                        </div>
+                        <div class="form-group">
+                            <label for="doctor_name">Doctor Name *</label>
+                            <input type="text" id="doctor_name" name="doctor_name" required placeholder="Dr. Priya Reddy">
+                        </div>
+                    </div>
+                    
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="specialization">Specialization</label>
+                            <input type="text" id="specialization" name="specialization" placeholder="Cardiologist">
+                        </div>
+                        <div class="form-group">
+                            <label for="department">Department</label>
+                            <select id="department" name="department">
+                                <option value="General Medicine">General Medicine</option>
+                                <option value="Cardiology">Cardiology</option>
+                                <option value="Neurology">Neurology</option>
+                                <option value="Pediatrics">Pediatrics</option>
+                                <option value="Orthopedics">Orthopedics</option>
+                                <option value="Dermatology">Dermatology</option>
+                                <option value="Gynecology">Gynecology</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="experience">Experience (Years)</label>
+                            <input type="number" id="experience" name="experience" min="0" placeholder="10">
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" placeholder="9988776655">
+                        </div>
+                    </div>
+
+                    <div class="form-grid mb-4">
+                        <div class="form-group">
+                            <label for="consultation_fee">Consultation Fee (₹) *</label>
+                            <input type="number" id="consultation_fee" name="consultation_fee" required min="0" placeholder="800">
+                        </div>
+                    </div>
+
+                    <div class="btn-group">
+                        <button type="submit" class="btn btn-primary" id="doctor-submit-btn">Add Doctor</button>
+                        <button type="button" class="btn btn-secondary" id="doctor-cancel-btn" style="display: none;">Cancel</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Doctor Profiles Directory -->
+            <section class="glass-card" style="grid-column: span 2;">
+                <div class="flex-between mb-4">
+                    <h2 style="font-size: 1.5rem; font-weight:600;">Doctor Directory</h2>
+                    
+                    <div class="search-wrapper" style="margin-bottom:0; width: 300px;">
+                        <div class="search-input-wrapper">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                            <input type="text" id="doctor-search" placeholder="Search by name, specialty, dept...">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid-cards" id="doctors-grid">
+                    <!-- Populated dynamically by script.js -->
+                </div>
+            </section>
+            
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Healify Hospital Management System. All Rights Reserved. Built with Django REST APIs & SQLite.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

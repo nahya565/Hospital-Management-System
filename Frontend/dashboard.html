@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Healify Hospital - Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Chart.js CDN for interactive charts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Header/Nav -->
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-activity"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                <span>Healify HMS</span>
+            </a>
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="patients.html">Patients</a>
+                <a href="doctors.html">Doctors</a>
+                <a href="appointments.html">Appointments</a>
+                <a href="records.html">Records</a>
+                <a href="billing.html">Billing</a>
+                <a href="dashboard.html" class="active">Dashboard</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="dashboard-stats">
+        
+        <div class="text-center mb-4">
+            <h1 style="font-size: 2.25rem; font-weight:700;">Admin Dashboard</h1>
+            <p style="color:var(--text-muted);">Real-time clinical and operational analytics for Healify Hospital.</p>
+        </div>
+
+        <!-- KPI Grid -->
+        <div class="stats-grid">
+            
+            <!-- Patients -->
+            <div class="stat-card">
+                <div class="stat-info">
+                    <h4>Total Patients</h4>
+                    <div id="total-patients">0</div>
+                </div>
+                <div class="stat-icon patients">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </div>
+            </div>
+
+            <!-- Doctors -->
+            <div class="stat-card">
+                <div class="stat-info">
+                    <h4>Total Doctors</h4>
+                    <div id="total-doctors">0</div>
+                </div>
+                <div class="stat-icon doctors">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                </div>
+            </div>
+
+            <!-- Appointments Today -->
+            <div class="stat-card">
+                <div class="stat-info">
+                    <h4>Today's Appts</h4>
+                    <div id="today-appointments">0</div>
+                </div>
+                <div class="stat-icon appointments">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/><path d="m9 16 2 2 4-4"/></svg>
+                </div>
+            </div>
+
+            <!-- Medical Records -->
+            <div class="stat-card">
+                <div class="stat-info">
+                    <h4>Medical Records</h4>
+                    <div id="total-records">0</div>
+                </div>
+                <div class="stat-icon records">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/></svg>
+                </div>
+            </div>
+
+            <!-- Total Revenue -->
+            <div class="stat-card" style="min-width: 250px;">
+                <div class="stat-info">
+                    <h4>Total Revenue</h4>
+                    <div id="total-revenue" style="color: var(--success);">₹0.00</div>
+                    <span id="pending-payments" style="font-size:0.8rem; color:var(--warning); font-weight: 500;">Pending: ₹0.00</span>
+                </div>
+                <div class="stat-icon billing">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" x2="12" y1="1" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                </div>
+            </div>
+            
+        </div>
+
+        <!-- Charts Grid -->
+        <div class="dashboard-charts">
+            
+            <div class="chart-card">
+                <h3 style="font-size: 1.1rem; font-weight:600; margin-bottom: 1rem; border-bottom:1px solid var(--border-glass); padding-bottom:0.5rem; color:var(--primary);">
+                    Appointments Status Distribution
+                </h3>
+                <div style="position: relative; height: 260px; width: 100%;">
+                    <canvas id="statusChart"></canvas>
+                </div>
+            </div>
+
+            <div class="chart-card">
+                <h3 style="font-size: 1.1rem; font-weight:600; margin-bottom: 1rem; border-bottom:1px solid var(--border-glass); padding-bottom:0.5rem; color:var(--secondary);">
+                    Revenue Breakdown by Payment Method
+                </h3>
+                <div style="position: relative; height: 260px; width: 100%;">
+                    <canvas id="revenueChart"></canvas>
+                </div>
+            </div>
+            
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Healify Hospital Management System. All Rights Reserved. Built with Django REST APIs & SQLite.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

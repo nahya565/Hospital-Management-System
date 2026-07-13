@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Healify Hospital - Billing</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header/Nav -->
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-activity"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                <span>Healify HMS</span>
+            </a>
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="patients.html">Patients</a>
+                <a href="doctors.html">Doctors</a>
+                <a href="appointments.html">Appointments</a>
+                <a href="records.html">Records</a>
+                <a href="billing.html" class="active">Billing</a>
+                <a href="dashboard.html">Dashboard</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; align-items: start;">
+            
+            <!-- Generate Bill Form -->
+            <section class="glass-card" id="bill-form-card">
+                <h2 class="glass-title" id="bill-form-title">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" x2="12" y1="2" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                    Generate Bill
+                </h2>
+                <form id="bill-form">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="bill_id">Bill ID (Optional)</label>
+                            <input type="number" id="bill_id" name="bill_id" placeholder="e.g. 501">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group mb-4">
+                        <label for="patient_name">Select Patient *</label>
+                        <select id="patient_name" name="patient_name" required>
+                            <option value="">-- Loading Patients --</option>
+                        </select>
+                        <span style="font-size:0.75rem; color:var(--text-muted); margin-top:0.25rem;">Select patient to auto-populate consultation fee if appointment exists.</span>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="consultation_fee">Consultation Fee (₹) *</label>
+                            <input type="number" id="consultation_fee" name="consultation_fee" required min="0" value="0" placeholder="e.g. 800">
+                        </div>
+                        <div class="form-group">
+                            <label for="medicine_charge">Medicine Charges (₹)</label>
+                            <input type="number" id="medicine_charge" name="medicine_charge" min="0" value="0" placeholder="e.g. 1200">
+                        </div>
+                    </div>
+
+                    <div class="form-grid mb-4">
+                        <div class="form-group">
+                            <label for="laboratory_charge">Laboratory Charges (₹)</label>
+                            <input type="number" id="laboratory_charge" name="laboratory_charge" min="0" value="0" placeholder="e.g. 500">
+                        </div>
+                    </div>
+
+                    <div style="background: rgba(6,182,212,0.05); border: 1px solid var(--border-glass); border-radius: 10px; padding: 1rem; margin-bottom: 1.5rem; display: flex; justify-content: space-between; align-items: center;">
+                        <span style="font-weight: 500; color: var(--text-muted);">Total Amount Calculated:</span>
+                        <span id="total-calculated" style="font-size: 1.5rem; font-weight: 700; color: var(--primary);">₹0.00</span>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="payment_method">Payment Method *</label>
+                            <select id="payment_method" name="payment_method" required>
+                                <option value="Cash">Cash</option>
+                                <option value="UPI">UPI</option>
+                                <option value="Credit Card">Credit Card</option>
+                                <option value="Debit Card">Debit Card</option>
+                                <option value="Insurance">Insurance</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="payment_status">Payment Status *</label>
+                            <select id="payment_status" name="payment_status" required>
+                                <option value="Pending">Pending</option>
+                                <option value="Paid">Paid</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="btn-group mt-4">
+                        <button type="submit" class="btn btn-primary" id="bill-submit-btn">Generate Bill</button>
+                        <button type="button" class="btn btn-secondary" id="bill-cancel-btn" style="display: none;">Cancel</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Billing Registry -->
+            <section class="glass-card" style="grid-column: span 2;">
+                <div class="flex-between mb-4">
+                    <h2 style="font-size: 1.5rem; font-weight:600;">Billing Register</h2>
+                    
+                    <div class="search-wrapper" style="margin-bottom:0; width: 300px;">
+                        <div class="search-input-wrapper">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                            <input type="text" id="bill-search" placeholder="Search by patient name, method, status...">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Bill ID</th>
+                                <th>Patient Name</th>
+                                <th>Consult Fee</th>
+                                <th>Medicine Fee</th>
+                                <th>Lab Fee</th>
+                                <th>Total Amount</th>
+                                <th>Method</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="bills-table-body">
+                            <!-- Populated dynamically by script.js -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+            
+        </div>
+    </main>
+
+    <!-- Modal for Invoice Generation & Printing -->
+    <div class="modal-overlay" id="invoice-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>View Invoice Details</h3>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body" id="invoice-print-area">
+                <!-- Receipt details populated here by script.js for printing -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Healify Hospital Management System. All Rights Reserved. Built with Django REST APIs & SQLite.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
